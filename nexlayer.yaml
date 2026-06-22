@@ -1,0 +1,26 @@
+application:
+  name: photoprism
+  pods:
+  - name: app
+    image: photoprism/photoprism:latest
+    path: /
+    servicePorts:
+    - 2342
+    vars:
+      PHOTOPRISM_ADMIN_USER: "admin"
+      PHOTOPRISM_ADMIN_PASSWORD: "nexlayer2024"
+      PHOTOPRISM_AUTH_MODE: "password"
+      PHOTOPRISM_SITE_URL: "https://relaxed-weasel-photoprism.cloud.nexlayer.ai/"
+      PHOTOPRISM_ORIGINALS_LIMIT: "5000"
+      PHOTOPRISM_HTTP_COMPRESSION: "gzip"
+      PHOTOPRISM_DATABASE_DRIVER: sqlite
+      PHOTOPRISM_DATABASE_DSN: "/photoprism/storage/index.db"
+      PHOTOPRISM_DISABLE_TENSORFLOW: "false"
+      PHOTOPRISM_DETECT_NSFW: "false"
+    volumes:
+    - name: photoprism-originals
+      mountPath: /photoprism/originals
+      size: 20Gi
+    - name: photoprism-storage
+      mountPath: /photoprism/storage
+      size: 5Gi
