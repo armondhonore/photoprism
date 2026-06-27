@@ -2,7 +2,7 @@ application:
   name: photoprism
   pods:
   - name: app
-    image: photoprism/photoprism:latest
+    image: mirror.gcr.io/photoprism/photoprism:latest
     path: /
     servicePorts:
     - 2342
